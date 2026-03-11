@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Claude Code Approvals</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Setup/Pairing View -->
+    <div id="setup-view" class="view">
+      <div class="setup-card">
+        <div class="logo">CC</div>
+        <h1>Claude Code<br>Mobile Approvals</h1>
+        <p>Enter your auth token to connect</p>
+        <input type="text" id="token-input" placeholder="Paste auth token here" autocomplete="off">
+        <button id="connect-btn" class="btn btn-primary">Connect</button>
+        <p class="hint">Scan the QR code from your terminal to auto-fill</p>
+      </div>
+    </div>
+
+    <!-- Main Approval Queue View -->
+    <div id="main-view" class="view hidden">
+      <header>
+        <div class="status-bar">
+          <span id="status-dot" class="dot disconnected"></span>
+          <span id="status-text">Connecting...</span>
+          <button id="disconnect-btn" class="btn-text">Disconnect</button>
+        </div>
+        <h1>Pending Approvals</h1>
+      </header>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">&#10003;</div>
+        <p>No pending approvals</p>
+        <p class="hint">Requests will appear here in real-time</p>
+      </div>
+
+      <div id="approval-list" class="approval-list"></div>
+
+      <div id="history-section" class="history-section hidden">
+        <h2>Recent Decisions</h2>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
